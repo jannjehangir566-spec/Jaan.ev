@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaan EV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Jaan EV</h1>
+    <p id="today"></p>
+    <nav>
+      <a href="#news">News</a>
+      <a href="#specs">Performance</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="news">
+      <h2>Latest news</h2>
+      <div id="news-grid" class="grid">Loading today's news...</div>
+    </section>
+
+    <section id="specs">
+      <h2>Performance and range</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Model</th><th>Battery</th><th>Range</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="specs-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Updated automatically every day. News from public Chinese EV feeds.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
