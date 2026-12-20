@@ -3,54 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jaan EV</title>
+<title>Jaan EV | Chinese Electric Cars</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,Arial,sans-serif;background:#0f1419;color:#e8eaed;line-height:1.5}
-header{padding:32px 20px;text-align:center;background:linear-gradient(135deg,#0b3d2e,#0f1419)}
-header h1{font-size:2.2rem}
-header p{color:#9aa4af;margin-top:4px}
-main{max-width:1100px;margin:0 auto;padding:24px 16px}
-h2{margin:24px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{background:#1a212b;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:block}
-.card .pic{height:150px;background:linear-gradient(135deg,#0b3d2e,#26303c);display:flex;align-items:center;justify-content:center;font-weight:700;color:#4ade80}
-.card img{width:100%;height:150px;object-fit:cover;display:block}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,Arial,sans-serif;background:#0b0f14;color:#e8eaed;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(11,15,20,.92);border-bottom:1px solid #1d2630}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.5px}
+.logo span{color:#4ade80}
+.top nav a{margin-left:16px;color:#9aa4af;font-weight:600;font-size:.95rem}
+.top nav a:hover{color:#4ade80}
+.hero{padding:56px 20px;text-align:center;background:radial-gradient(circle at 50% 0,#0f5a41,#0b0f14 70%)}
+.hero h1{font-size:2.4rem;line-height:1.15}
+.hero p{max-width:560px;margin:12px auto 0;color:#b6c0ca}
+.hero small{display:block;margin-top:14px;color:#6b7785}
+main{max-width:1150px;margin:0 auto;padding:10px 16px 40px}
+h2{margin:36px 0 6px;font-size:1.6rem}
+.sub{color:#9aa4af;margin-bottom:18px}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.car{background:#141b24;border-radius:16px;overflow:hidden;border:1px solid #1d2630}
+.car .photo{height:200px;background:linear-gradient(135deg,#0f5a41,#26303c);position:relative;display:flex;align-items:center;justify-content:center;color:#4ade80;font-weight:800;font-size:1.4rem}
+.car .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.car .info{padding:18px}
+.brand{color:#4ade80;font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.car h3{font-size:1.25rem;margin:2px 0 4px}
+.price{color:#9aa4af;font-size:.9rem;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#0b0f14;border-radius:10px;padding:10px}
+.stat b{display:block;font-size:1.05rem}
+.stat span{color:#8793a0;font-size:.78rem}
+.note{margin-top:12px;color:#aab4be;font-size:.9rem}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#141b24;border:1px solid #1d2630;border-radius:14px;overflow:hidden;display:block}
+.card .pic{height:140px;background:linear-gradient(135deg,#0f5a41,#26303c);display:flex;align-items:center;justify-content:center;font-weight:800;color:#4ade80}
+.card img{width:100%;height:140px;object-fit:cover;display:block}
 .card .body{padding:14px}
-.card h3{font-size:1rem;margin-bottom:6px}
-.card small{color:#9aa4af}
-.wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:#1a212b}
-th,td{padding:12px;text-align:left;border-bottom:1px solid #26303c}
-th{color:#4ade80}
-footer{text-align:center;padding:24px;color:#9aa4af}
+.card h4{font-size:.98rem;margin-bottom:6px}
+.card small{color:#8793a0}
+.wrap{overflow-x:auto;border-radius:14px;border:1px solid #1d2630}
+table{width:100%;border-collapse:collapse;background:#141b24;min-width:640px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #1d2630;font-size:.95rem}
+th{color:#4ade80;background:#101720}
+footer{text-align:center;padding:28px;color:#6b7785;border-top:1px solid #1d2630}
 </style>
 </head>
 <body>
-<header>
-<h1>Jaan EV</h1>
-<p id="today"></p>
-</header>
+<div class="top"><div class="logo">Jaan <span>EV</span></div><nav><a href="#cars">Cars</a><a href="#news">News</a><a href="#compare">Compare</a></nav></div>
+
+<section class="hero">
+<h1>Chinese electric cars, explained</h1>
+<p>News, battery sizes, range and performance for the EVs coming out of China.</p>
+<small id="today"></small>
+</section>
+
 <main>
-<h2>Latest news</h2>
-<div id="news" class="grid"></div>
-<h2>Performance and range</h2>
+<h2 id="cars">Featured cars</h2>
+<p class="sub">Range is CLTC, which is more generous than real-world range.</p>
+<div class="cars" id="carlist"></div>
+
+<h2 id="news">Latest news</h2>
+<p class="sub">Top stories from Chinese EV news sites.</p>
+<div class="news" id="newslist"></div>
+
+<h2 id="compare">Compare the specs</h2>
+<p class="sub">Sources: CnEVPost, Auto-Data, Wikipedia, Chinese EV Times. Prices in Chinese yuan.</p>
 <div class="wrap"><table>
-<thead><tr><th>Model</th><th>Battery</th><th>Range</th><th>Notes</th></tr></thead>
-<tbody id="specs"></tbody>
+<thead><tr><th>Car</th><th>Battery</th><th>Range (CLTC)</th><th>Power</th><th>0 to 100 km/h</th><th>Price</th></tr></thead>
+<tbody id="spectable"></tbody>
 </table></div>
 </main>
-<footer>Jaan EV. Chinese EV news and specs.</footer>
+
+<footer>Jaan EV. Chinese EV news and specs. Always check the maker's site before buying.</footer>
+
 <script>
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 
-var SPECS=[
-{m:'Xiaomi SU7 Ultra (2027)',b:'94 kWh CATL',r:'475 km',n:'Trades range for speed'},
-{m:'Xiaomi SU7 Pro',b:'n/a',r:'565.6 km',n:'Winter test, minus 15 to minus 8 C'},
-{m:'Xiaomi YU7',b:'n/a',r:'533 km',n:'Winter test, Harbin'}
+function wiki(file){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=800';}
+
+var CARS=[
+{brand:'Xiaomi',name:'SU7 Ultra',price:'From RMB 529,900',img:wiki('Xiaomi SU7 Ultra.jpg'),battery:'93.7 kWh',range:'520 to 630 km',power:'1,548 hp',acc:'1.98 s',top:'350 km/h',note:'Tri-motor all-wheel drive with a CATL Qilin battery. Charges 10 to 80% in about 11 minutes.'},
+{brand:'BYD',name:'Seal',price:'See BYD for current price',img:wiki('BYD Seal.jpg'),battery:'Blade battery',range:'550 to 700 km',power:'Varies by trim',acc:'Varies by trim',top:'n/a',note:'BYD sedan on its own Blade battery platform, aimed at the Tesla Model 3.'},
+{brand:'BYD Yangwang',name:'U8',price:'From RMB 1,008,000',img:wiki('Yangwang U8.jpg'),battery:'49.05 kWh',range:'1,000 km combined (EREV)',power:'1,180 hp (880 kW)',acc:'3.6 s',top:'n/a',note:'Extended-range SUV with four motors, one per wheel, plus a 2.0 turbo engine as generator.'},
+{brand:'Nio',name:'ET7',price:'From RMB 536,000',img:wiki('Nio ET7.jpg'),battery:'Up to 150 kWh',range:'550 to 1,050 km',power:'644 hp',acc:'3.8 s',top:'n/a',note:'Flagship sedan with swappable batteries. Nio runs its own battery swap stations.'},
+{brand:'Zeekr',name:'001',price:'See Zeekr for current price',img:wiki('Zeekr 001.jpg'),battery:'Up to 140 kWh CATL Qilin',range:'Up to 1,032 km',power:'Varies by trim',acc:'Varies by trim',top:'n/a',note:'The WE version holds the long-range crown among Chinese EVs on the CLTC cycle.'}
 ];
-document.getElementById('specs').innerHTML=SPECS.map(function(s){
-return '<tr><td>'+s.m+'</td><td>'+s.b+'</td><td>'+s.r+'</td><td>'+s.n+'</td></tr>';
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+document.getElementById('carlist').innerHTML=CARS.map(function(c){
+return '<div class="car"><div class="photo">'+esc(c.brand+' '+c.name)+'<img src="'+esc(c.img)+'" alt="'+esc(c.brand+' '+c.name)+'" loading="lazy" onerror="this.remove()"></div>'+
+'<div class="info"><div class="brand">'+esc(c.brand)+'</div><h3>'+esc(c.name)+'</h3><div class="price">'+esc(c.price)+'</div>'+
+'<div class="stats">'+
+'<div class="stat"><b>'+esc(c.battery)+'</b><span>Battery</span></div>'+
+'<div class="stat"><b>'+esc(c.range)+'</b><span>Range</span></div>'+
+'<div class="stat"><b>'+esc(c.power)+'</b><span>Power</span></div>'+
+'<div class="stat"><b>'+esc(c.acc)+'</b><span>0 to 100 km/h</span></div>'+
+'</div><p class="note">'+esc(c.note)+'</p></div></div>';
+}).join('');
+
+document.getElementById('spectable').innerHTML=CARS.map(function(c){
+return '<tr><td><b>'+esc(c.brand+' '+c.name)+'</b></td><td>'+esc(c.battery)+'</td><td>'+esc(c.range)+'</td><td>'+esc(c.power)+'</td><td>'+esc(c.acc)+'</td><td>'+esc(c.price)+'</td></tr>';
 }).join('');
 
 var NEWS=[
@@ -61,16 +114,14 @@ var NEWS=[
 {t:'Chinese EV makers face risk from tighter US chip controls',u:'https://carnewschina.com/'},
 {t:'Xiaomi long-wheelbase SU7 prototype spotted testing in Beijing',u:'https://carnewschina.com/'}
 ];
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function show(list){
-document.getElementById('news').innerHTML=list.map(function(i){
+function showNews(list){
+document.getElementById('newslist').innerHTML=list.map(function(i){
 var pic=i.img?'<img src="'+esc(i.img)+'" alt="" onerror="this.style.display=\'none\'">':'<div class="pic">Jaan EV</div>';
-return '<a class="card" href="'+esc(i.u)+'" target="_blank" rel="noopener">'+pic+'<div class="body"><h3>'+esc(i.t)+'</h3><small>'+esc(i.d||'')+'</small></div></a>';
+return '<a class="card" href="'+esc(i.u)+'" target="_blank" rel="noopener">'+pic+'<div class="body"><h4>'+esc(i.t)+'</h4><small>'+esc(i.d||'')+'</small></div></a>';
 }).join('');
 }
-show(NEWS);
+showNews(NEWS);
 
-// Try to load fresh news and replace the built-in cards if it works
 fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://carnewschina.com/feed/'))
 .then(function(r){return r.text();})
 .then(function(x){
@@ -80,7 +131,7 @@ var html=(it.querySelector('encoded')||it.querySelector('description')||{}).text
 var m=html.match(/<img[^>]+src="([^"]+)"/);
 return {t:it.querySelector('title').textContent,u:it.querySelector('link').textContent,img:m?m[1]:'',d:new Date(it.querySelector('pubDate').textContent).toLocaleDateString('en-GB')};
 });
-if(items.length){show(items);}
+if(items.length){showNews(items);}
 }).catch(function(){});
 </script>
 </body>
