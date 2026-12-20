@@ -1,44 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jaan EV</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaan EV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Arial,sans-serif;background:#0f1419;color:#e8eaed;line-height:1.5}
+header{padding:32px 20px;text-align:center;background:linear-gradient(135deg,#0b3d2e,#0f1419)}
+header h1{font-size:2.2rem}
+header p{color:#9aa4af;margin-top:4px}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}
+h2{margin:24px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#1a212b;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.card .pic{height:150px;background:linear-gradient(135deg,#0b3d2e,#26303c);display:flex;align-items:center;justify-content:center;font-weight:700;color:#4ade80}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card .body{padding:14px}
+.card h3{font-size:1rem;margin-bottom:6px}
+.card small{color:#9aa4af}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#1a212b}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #26303c}
+th{color:#4ade80}
+footer{text-align:center;padding:24px;color:#9aa4af}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Jaan EV</h1>
-    <p id="today"></p>
-    <nav>
-      <a href="#news">News</a>
-      <a href="#specs">Performance</a>
-    </nav>
-  </header>
+<header>
+<h1>Jaan EV</h1>
+<p id="today"></p>
+</header>
+<main>
+<h2>Latest news</h2>
+<div id="news" class="grid"></div>
+<h2>Performance and range</h2>
+<div class="wrap"><table>
+<thead><tr><th>Model</th><th>Battery</th><th>Range</th><th>Notes</th></tr></thead>
+<tbody id="specs"></tbody>
+</table></div>
+</main>
+<footer>Jaan EV. Chinese EV news and specs.</footer>
+<script>
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 
-  <main>
-    <section id="news">
-      <h2>Latest news</h2>
-      <div id="news-grid" class="grid">Loading today's news...</div>
-    </section>
+var SPECS=[
+{m:'Xiaomi SU7 Ultra (2027)',b:'94 kWh CATL',r:'475 km',n:'Trades range for speed'},
+{m:'Xiaomi SU7 Pro',b:'n/a',r:'565.6 km',n:'Winter test, minus 15 to minus 8 C'},
+{m:'Xiaomi YU7',b:'n/a',r:'533 km',n:'Winter test, Harbin'}
+];
+document.getElementById('specs').innerHTML=SPECS.map(function(s){
+return '<tr><td>'+s.m+'</td><td>'+s.b+'</td><td>'+s.r+'</td><td>'+s.n+'</td></tr>';
+}).join('');
 
-    <section id="specs">
-      <h2>Performance and range</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Model</th><th>Battery</th><th>Range</th><th>Notes</th></tr>
-          </thead>
-          <tbody id="specs-body"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+var NEWS=[
+{t:'BYD passes 500,000 sales in November as exports turn back up',u:'https://www.globalchinaev.com/'},
+{t:'Nio ET5T gets first single-motor version, price cut 6.44% to 278,800 yuan',u:'https://cnevpost.com/'},
+{t:'2027 Xiaomi SU7 Ultra trades range for speed, 475 km on a 94 kWh CATL battery',u:'https://carnewschina.com/'},
+{t:'Xiaomi SU7 Pro covers 565.6 km and YU7 533 km in Harbin winter test',u:'https://www.globalchinaev.com/'},
+{t:'Chinese EV makers face risk from tighter US chip controls',u:'https://carnewschina.com/'},
+{t:'Xiaomi long-wheelbase SU7 prototype spotted testing in Beijing',u:'https://carnewschina.com/'}
+];
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function show(list){
+document.getElementById('news').innerHTML=list.map(function(i){
+var pic=i.img?'<img src="'+esc(i.img)+'" alt="" onerror="this.style.display=\'none\'">':'<div class="pic">Jaan EV</div>';
+return '<a class="card" href="'+esc(i.u)+'" target="_blank" rel="noopener">'+pic+'<div class="body"><h3>'+esc(i.t)+'</h3><small>'+esc(i.d||'')+'</small></div></a>';
+}).join('');
+}
+show(NEWS);
 
-  <footer>
-    <p>Updated automatically every day. News from public Chinese EV feeds.</p>
-  </footer>
-
-  <script src="app.js"></script>
+// Try to load fresh news and replace the built-in cards if it works
+fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://carnewschina.com/feed/'))
+.then(function(r){return r.text();})
+.then(function(x){
+var doc=new DOMParser().parseFromString(x,'text/xml');
+var items=Array.prototype.slice.call(doc.querySelectorAll('item')).slice(0,12).map(function(it){
+var html=(it.querySelector('encoded')||it.querySelector('description')||{}).textContent||'';
+var m=html.match(/<img[^>]+src="([^"]+)"/);
+return {t:it.querySelector('title').textContent,u:it.querySelector('link').textContent,img:m?m[1]:'',d:new Date(it.querySelector('pubDate').textContent).toLocaleDateString('en-GB')};
+});
+if(items.length){show(items);}
+}).catch(function(){});
+</script>
 </body>
 </html>
